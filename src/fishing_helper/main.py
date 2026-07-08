@@ -1,10 +1,15 @@
 #!/usr/bin/env python
+from dotenv import load_dotenv
+from langtrace_python_sdk import langtrace
+
+load_dotenv()
+
+langtrace.init()
+
 from pydantic import BaseModel
-
 from crewai.flow import Flow, listen, start
-
 from fishing_helper.crews.fishing_helper_crew.fishing_helper_crew import kickoff_fishing_helper_crew
-
+from fishing_helper.helpers.costs import print_cost_summary
 
 class ResearchState(BaseModel):
     species: str = ""
@@ -25,6 +30,9 @@ class FishingHelperFlow(Flow[ResearchState]):
         result = kickoff_fishing_helper_crew(inputs={"species": self.state.species})
         self.state.report = result.raw
         print("Research crew finished.")
+
+        # Print cost
+        print_cost_summary(result.token_usage)
 
     @listen(run_research)
     def summarize(self):
