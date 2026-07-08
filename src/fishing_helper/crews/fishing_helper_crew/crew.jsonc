@@ -1,0 +1,16 @@
+{
+  "name": "Research crew",
+  "agents": ["researcher"],
+  "tasks": [
+    {
+      "name": "researcher_task",
+      "description": "Search informations about this {species} of fish. Use web search to find informations. Only real informations, invent nothing.",
+      "expected_output": "markdown file with name of the species fish, short description, size, weight, eating habits. Locations of presence depending on the season. With this format : 1. Title, 2. Intro, 3. Eating habits, 4. Locations (with sub section by season). The report should be in french",
+      "agent": "researcher",
+      "output_file": "output/fish-{species}.md",
+      "markdown": true
+    }
+  ],
+  "process": "sequential",
+  "verbose": true
+}
